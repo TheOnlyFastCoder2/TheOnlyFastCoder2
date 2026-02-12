@@ -36,11 +36,6 @@
 - [**@qtpy/use-event**](https://www.npmjs.com/package/@qtpy/use-event):  
 Хук для управления событиями в React с автоматической очисткой при размонтировании.
 - [**@qtpy/use-ref-map**](https://www.npmjs.com/package/@qtpy/use-ref-map):  
-Хук для управления набором ссылок на элементы или компоненты в React.
-- [**@qtpy/use-scroll-fx**](https://www.npmjs.com/package/@qtpy/use-scroll-fx):  
-Хук для управления эффектами скролла в React с настройкой анимаций.
-- [**@qtpy/use-animation-frame**](https://www.npmjs.com/package/@qtpy/use-animation-frame):  
-Хук для запуска анимаций в React с использованием requestAnimationFrame.
 
 ### Пет-проекты
 
