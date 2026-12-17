@@ -1,93 +1,272 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:4338CA,100:06B6D4&height=220&section=header&text=Alexander%20%7C%20QtPy&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=37&desc=Frontend%20Developer%20%E2%80%A2%20React%20%26%20TypeScript&descSize=17&descAlignY=60" alt="Alexander — Frontend Developer" />
+# Hi, I'm Alexander 👋
 
-### Building expressive interfaces and tools for developers.
+**Frontend Developer · Creator & Representative of QuarkHz**
 
-Frontend developer based in **Bishkek, Kyrgyzstan (UTC+6)**. I build web applications, experiment with reactive programming, and design developer-facing tools.
+I build reactive web experiences, developer tools and interactive graphics.
+My main project is **QuarkHz**, a TypeScript ecosystem for fine-grained reactivity.
 
-[![Telegram](https://img.shields.io/badge/Telegram-Contact_me-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/QtyPyDevox)
-[![GitHub](https://img.shields.io/badge/GitHub-TheOnlyFastCoder2-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheOnlyFastCoder2)
-[![Open to work](https://img.shields.io/badge/Open_to-Remote_Frontend_Roles-22C55E?style=for-the-badge)](https://t.me/QtyPyDevox)
+📍 Bishkek, Kyrgyzstan (UTC+6) · Open to remote frontend roles
+
+[**QuarkHz Documentation**](https://quark-docs.vercel.app/) · [Telegram](https://t.me/QtyPyDevox) · [GitHub](https://github.com/TheOnlyFastCoder2)
 
 </div>
 
-## ✦ Featured work
+---
+
+## ⚡ QuarkHz — reactivity, scheduled for the browser
+
+<div align="center">
+
+**One reactive ecosystem. From a single signal to animated interfaces and interactive graphics.**
+
+[**Explore the documentation**](https://quark-docs.vercel.app/) · [Examples & issue tracker](https://github.com/TheOnlyFastCoder2/quarkhz)
+
+</div>
+
+QuarkHz is a TypeScript ecosystem that I develop and represent. It brings together fine-grained reactive state, frame-aware scheduling, React bindings, animation, asynchronous data, responsive behavior and internationalization. Its development also extends into graphics engines and server-rendered experiences.
+
+The central idea is to track **which computations actually depend on a value** and coordinate their work with the browser's rendering cycle. Instead of treating every change as a reason to re-render an entire component, QuarkHz lets reactive bindings update the relevant parts of the interface.
+
+## 📦 QuarkHz packages
+
+Install the core and add the modules you need.
+
+| Package | Purpose | Installation |
+| :--- | :--- | :--- |
+| [`@quarkhz/core`](https://www.npmjs.com/package/@quarkhz/core) | Signals, effects, computed values and frame scheduling | `npm i @quarkhz/core` |
+| [`@quarkhz/react`](https://www.npmjs.com/package/@quarkhz/react) | Fine-grained React bindings, control flow and reactive UI | `npm i @quarkhz/react` |
+| [`@quarkhz/query`](https://www.npmjs.com/package/@quarkhz/query) | Reactive queries, mutations and hydration | `npm i @quarkhz/query` |
+| [`@quarkhz/react-motion`](https://www.npmjs.com/package/@quarkhz/react-motion) | Springs, tweens, variants and animated UI components | `npm i @quarkhz/react-motion` |
+| [`@quarkhz/bp`](https://www.npmjs.com/package/@quarkhz/bp) | Signal-based responsive breakpoints | `npm i @quarkhz/bp` |
+| [`@quarkhz/i18n`](https://www.npmjs.com/package/@quarkhz/i18n) | Reactive translation bindings | `npm i @quarkhz/i18n` |
+
+### Get started
+
+```bash
+npm i @quarkhz/core
+# Optional modules:
+npm i @quarkhz/react
+npm i @quarkhz/query
+npm i @quarkhz/react-motion
+npm i @quarkhz/bp
+npm i @quarkhz/i18n
+```
+
+The optional packages share the core as a peer dependency. Install only the modules your project needs. For React Motion, install the React bindings as well.
+
+The Astro integration and Canvas engine are described below separately; the Canvas engine is still private.
+
+### How the ecosystem fits together
+
+```mermaid
+flowchart TD
+    C["Core — signals · computed · effects"]
+    S["Frame scheduler — priorities · time budget"]
+    R["React — DOM bindings · reactive UI"]
+    Q["Query — async data · mutations"]
+    B["BP — responsive signals"]
+    I["i18n — reactive translations"]
+    M["React Motion — springs · tweens · motion kit"]
+    A["Astro — scoped state · hydration"]
+    G["Canvas — 2D / WebGL / 3D (in development)"]
+    C --> S
+    S --> R
+    C --> Q
+    C --> B
+    C --> I
+    R --> M
+    R --> A
+    C --> A
+    C --> G
+    R --> G
+    classDef core fill:#4338ca,stroke:#818cf8,color:#fff
+    classDef ui fill:#0e7490,stroke:#67e8f9,color:#fff
+    class C,S core
+    class R,M ui
+```
+
+*Conceptual overview of the ecosystem, not an exhaustive package dependency graph.*
+
+### 01 · Reactive core & frame scheduler
+
+| Capability | What it does |
+| :--- | :--- |
+| Fine-grained signals | Track reads and notify dependent computations when values change. |
+| Computed values & effects | Derive state and react to changes without manually wiring subscriptions. |
+| Frame scheduling | Organize work into **read → update → commit → write** phases. |
+| Priority queues | Allocate frame time to high, normal and low-priority work. |
+| Adaptive cadence | Reduce the frequency of work explicitly marked degradable or heavy when the frame budget is exceeded. |
+| Idle behavior | Stop the animation-frame pulse when there is no pending work. |
+| State utilities | Batch updates, untracked reads, synchronous flushing, error handling, write recording and rollback. |
+| Reactive collections | Track changes at field level with `SignalMap`. |
+
+```ts
+import { signal, computed, effect } from '@quarkhz/core';
+
+const price = signal(100);
+const quantity = signal(3);
+
+const total = computed(() => price.v * quantity.v);
+
+effect(() => console.log(total.v)); // 300
+
+price.v = 120; // 360
+```
+
+### 02 · React, without unnecessary component re-renders
+
+The `sg.*` bindings connect reactive values directly to DOM elements. A text or style binding can change without asking the surrounding component to render again for that signal update.
+
+```tsx
+import { signal } from '@quarkhz/core';
+import { sg } from '@quarkhz/react';
+
+const count = signal(0);
+
+export function Counter() {
+  return (
+    <>
+      <sg.span text={() => `Count: ${count.v}`} />
+      <button onClick={() => count.v++}>Increment</button>
+    </>
+  );
+}
+```
+
+This is particularly useful for frequently changing UI values, animated interfaces and reactive widgets. React itself remains responsible for its ordinary component lifecycle and rendering.
+
+### 03 · Motion & interactive experiences
+
+QuarkHz Motion connects animation drivers to the same reactive graph:
+
+- Springs, tweens and variants, with retargeting during an animation.
+- Scroll visibility, pointer tracking, dragging and SVG-space interactions.
+- Choreographed sequences, staggering and transitions between views.
+- Animated text, menus, galleries, cards and other reusable interface components.
+- A separate GPU-oriented motion entry for canvas-backed visual effects, requiring the Canvas engine.
+
+```tsx
+import { sg } from '@quarkhz/react';
+import { bindMotion, spring, tween } from '@quarkhz/react-motion';
+
+const reveal = bindMotion({
+  inView: { amount: 0.4 },
+  opacity: tween(0, { durationMS: 280, easing: 'easeOut' }),
+  y: spring(34, { stiffness: 180, damping: 22 }),
+  variants: {
+    active: { opacity: 1, y: 0 },
+  },
+});
+
+<sg.div {...reveal}>Hello, QuarkHz!</sg.div>;
+```
+
+### Beyond traditional UI
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-### ⚡ [QuarkHz](https://github.com/TheOnlyFastCoder2/quarkhz)
-**A fine-grained reactive ecosystem for JavaScript and React.**
+**Canvas & graphics**
 
-Signals, computed values, and effects coordinated by a frame-aware scheduler. The React bindings can update DOM nodes directly without re-rendering the surrounding component.
+A signal-native rendering engine under development, with:
 
-**Highlights:** priority-aware scheduling · React `sg.*` bindings · async queries · animation · responsive breakpoints · internationalization.
+- 2D scene graphs and dirty-region rendering
+- Canvas-based layout and input
+- WebGL2 batching, materials and shaders
+- Camera, game-world and collision primitives
+- 3D graphics and experimental rendering pipelines
 
-[Documentation & examples](https://github.com/TheOnlyFastCoder2/quarkhz) · [Core on npm](https://www.npmjs.com/package/@quarkhz/core)
-
-<sub>Published npm packages; the library's development source is private.</sub>
+The Canvas package is currently private and is not advertised as a public npm release.
 
 </td>
 <td width="50%" valign="top">
 
-### 🗺️ [Hikers](https://github.com/TheOnlyFastCoder2/Hikers)
-**A turn-based browser game with a custom map builder.**
+**Astro integration**
 
-Design maps with interactive tiles, traps, weapons, and buffs; save maps, load them into rooms, and play turn-based sessions.
+An integration designed to bring reactive state to server-rendered and island-based applications:
 
-**Built with:** Svelte · TypeScript · Vite · Sass.
+- Request-scoped stores on the server
+- A serialized state snapshot delivered before hydration
+- Shared state across browser islands
+- Server-side data prefetch
+- Reconstructed derived values on the client
 
-[Play the demo](https://hikers-bay.vercel.app/) · [Explore the code](https://github.com/TheOnlyFastCoder2/Hikers)
-
-<img src="https://raw.githubusercontent.com/TheOnlyFastCoder2/Hikers/main/assets/gif/Hikers_constructor.gif" alt="Hikers map editor demo" width="100%" />
+This work explores how fine-grained reactivity can coexist with SSR and selective hydration.
 
 </td>
 </tr>
 </table>
 
-## 🧩 Tech stack
+### Performance as an engineering discipline
 
-**Frontend & languages**
+I focus on reducing unnecessary work instead of optimizing blindly: dependency tracking, batching, priority scheduling, avoiding avoidable DOM writes, and tracking invalidation in graphics pipelines.
 
-![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Svelte](https://img.shields.io/badge/Svelte-FF3E00?style=flat-square&logo=svelte&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+QuarkHz is evaluated against reactive-graph workloads and its own scheduler benchmarks. Benchmarks are workload-dependent; small synchronous graphs do not necessarily benefit from a frame scheduler, and the scheduler itself introduces overhead. I treat these comparisons as engineering evidence, not a universal speed claim.
 
-**State management & UI**
+> The development source of QuarkHz is private. Published packages contain built JavaScript and TypeScript declarations under Apache-2.0. The public repository is for documentation, examples and feedback.
 
-![Redux](https://img.shields.io/badge/Redux-764ABC?style=flat-square&logo=redux&logoColor=white) ![MobX](https://img.shields.io/badge/MobX-FF9955?style=flat-square&logo=mobx&logoColor=white) ![Zustand](https://img.shields.io/badge/Zustand-443E38?style=flat-square) ![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white) ![MUI](https://img.shields.io/badge/MUI-007FFF?style=flat-square&logo=mui&logoColor=white) ![Chakra UI](https://img.shields.io/badge/Chakra_UI-319795?style=flat-square&logo=chakraui&logoColor=white) ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-18181B?style=flat-square)
+[Documentation](https://quark-docs.vercel.app/) · [Public repository](https://github.com/TheOnlyFastCoder2/quarkhz) · [Report an issue](https://github.com/TheOnlyFastCoder2/quarkhz/issues)
 
-**Tooling & backend**
+---
 
-![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Bun](https://img.shields.io/badge/Bun-14151A?style=flat-square&logo=bun&logoColor=white) ![Elysia](https://img.shields.io/badge/ElysiaJS-7C3AED?style=flat-square) ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
+## 🎮 Personal projects
 
-## 📚 More libraries & projects
+### 🗺️ Hikers — design the map, then play it
 
-I also built [QtPy Library](https://github.com/TheOnlyFastCoder2/QtPy-library), a set of TypeScript and React utilities for state management, forms, routing, responsive behavior, and hooks.
+A personal turn-based browser game built with Svelte and TypeScript. It combines an interactive map editor with configurable game rooms and gameplay driven by player turns.
 
-| Library / application | Focus |
+[**Play the demo**](https://hikers-bay.vercel.app/) · [Source code](https://github.com/TheOnlyFastCoder2/Hikers)
+
+<img src="https://github.com/user-attachments/assets/a07730f4-82fd-432e-af70-e585bf40fa2f" width="100%" alt="Hikers game interface" />
+
+| Map editor | Game rooms |
 | :--- | :--- |
-| [@qtpy/state-management-observable](https://www.npmjs.com/package/@qtpy/state-management-observable) | Reactive state with dynamic paths, middleware, and history |
-| [@qtpy/state-management-react](https://www.npmjs.com/package/@qtpy/state-management-react) | React integration for observable state |
-| [@qtpy/react-stm-form](https://www.npmjs.com/package/@qtpy/react-stm-form) | Reactive forms and validation |
-| [@qtpy/use-popup](https://www.npmjs.com/package/@qtpy/use-popup) | Popup management for React |
-| [@qtpy/route-guard](https://www.npmjs.com/package/@qtpy/route-guard) | Route-aware conditional rendering |
-| [@qtpy/use-breakpoints](https://www.npmjs.com/package/@qtpy/use-breakpoints) | Responsive hooks |
-| [@qtpy/use-event](https://www.npmjs.com/package/@qtpy/use-event) | Event listeners with cleanup |
-| [@qtpy/use-ref-map](https://www.npmjs.com/package/@qtpy/use-ref-map) | Reference management |
-| [Blog](https://github.com/TheOnlyFastCoder2/Blog) · [TaskPlanner](https://github.com/TheOnlyFastCoder2/TaskPlanner) | Web apps |
-| [DynamicKeyBoarding](https://github.com/TheOnlyFastCoder2/DynamicKeyBoarding) · [TrainerBrain](https://github.com/TheOnlyFastCoder2/TrainerBrain) · [Snake](https://github.com/TheOnlyFastCoder2/Snake) | Browser games |
+| Create custom tile-based maps, add weapons, traps and bonuses, edit tile inventories, and save maps. | Load maps into configurable rooms, move in turns, collect items, encounter hazards and compete against opponents. |
 
-## 🤝 Let's build something
+<table>
+<tr>
+<td width="50%" valign="top"><strong>Map construction</strong><br/><img width="100%" alt="Hikers map constructor demonstration" src="https://raw.githubusercontent.com/TheOnlyFastCoder2/Hikers/main/assets/gif/Hikers_constructor.gif" /></td>
+<td width="50%" valign="top"><strong>Gameplay</strong><br/><img width="100%" alt="Hikers game room demonstration" src="https://raw.githubusercontent.com/TheOnlyFastCoder2/Hikers/main/assets/gif/Hikers_room.gif" /></td>
+</tr>
+</table>
 
-I'm interested in **remote frontend opportunities**, especially React and TypeScript projects where developer experience, interface quality, and thoughtful architecture matter.
+**Stack:** Svelte · TypeScript · Vite · Sass
 
-**Based in:** Bishkek, Kyrgyzstan (UTC+6) · **Work style:** Remote, flexible overlap with international teams.
+### 🐍 Snake
+
+A personal browser game based on the classic Snake mechanics.
+
+[**Explore the source code**](https://github.com/TheOnlyFastCoder2/Snake)
+
+---
+
+## 💻 Technologies & engineering interests
+
+**TypeScript · React · Svelte · HTML · CSS · WebGL · Git · Vite · Bun**
+
+| Area | What I enjoy working on |
+| :--- | :--- |
+| Frontend engineering | Interactive components, responsive interfaces and thoughtful application architecture. |
+| Reactive systems | Dependency graphs, state modeling, subscriptions and scheduling. |
+| Developer experience | Type-safe APIs, reusable abstractions, documentation and package publishing. |
+| Graphics & animation | Canvas, WebGL, animation pipelines and real-time interactions. |
+| Performance | Measuring bottlenecks, reducing unnecessary updates and understanding browser rendering. |
+
+---
+
+## 🤝 Let's connect
+
+I'm open to **remote Frontend Developer opportunities** and conversations about React, TypeScript, reactive systems and frontend architecture.
+
+- **Location:** Bishkek, Kyrgyzstan (UTC+6)
+- **Contact:** [@QtyPyDevox on Telegram](https://t.me/qtpy53)
+- **QuarkHz:** [Documentation](https://quark-docs.vercel.app/) · [GitHub](https://github.com/TheOnlyFastCoder2/quarkhz)
 
 <div align="center">
 
-[![Reach out on Telegram](https://img.shields.io/badge/Let's_talk_on_Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/QtyPyDevox)
-
-<sub>Build thoughtfully. Keep learning. Ship useful things.</sub>
+**Build thoughtfully. Measure carefully. Keep improving.**
 
 </div>
