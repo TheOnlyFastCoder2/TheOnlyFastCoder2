@@ -1,137 +1,93 @@
-
 <div align="center">
-  <img src="https://i.pinimg.com/originals/af/07/83/af078313d59ae6b98d663e219256a16a.gif" width="100%" />
 
-  # Hey, I'm Alexander (QtPy) 👋
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,50:4338CA,100:06B6D4&height=220&section=header&text=Alexander%20%7C%20QtPy&fontSize=48&fontColor=FFFFFF&animation=fadeIn&fontAlignY=37&desc=Frontend%20Developer%20%E2%80%A2%20React%20%26%20TypeScript&descSize=17&descAlignY=60" alt="Alexander — Frontend Developer" />
 
-  **Frontend Developer · TypeScript Enthusiast · Open Source Creator**
+### Building expressive interfaces and tools for developers.
 
-  Building modern web applications, reactive libraries,
-  and developer-friendly tools.
+Frontend developer based in **Bishkek, Kyrgyzstan (UTC+6)**. I build web applications, experiment with reactive programming, and design developer-facing tools.
 
-  [![Telegram](https://img.shields.io/badge/Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/QtyPyDevox)
-  [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheOnlyFastCoder2)
+[![Telegram](https://img.shields.io/badge/Telegram-Contact_me-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/QtyPyDevox)
+[![GitHub](https://img.shields.io/badge/GitHub-TheOnlyFastCoder2-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/TheOnlyFastCoder2)
+[![Open to work](https://img.shields.io/badge/Open_to-Remote_Frontend_Roles-22C55E?style=for-the-badge)](https://t.me/QtyPyDevox)
 
 </div>
 
----
+## ✦ Featured work
 
-## ⚡ About Me
+<table>
+<tr>
+<td width="50%" valign="top">
 
-<img align="right" src="https://raw.githubusercontent.com/TheOnlyFastCoder2/TheOnlyFastCoder2/refs/heads/main/assets/gif/github.gif" width="180" />
+### ⚡ [QuarkHz](https://github.com/TheOnlyFastCoder2/quarkhz)
+**A fine-grained reactive ecosystem for JavaScript and React.**
 
-I'm a frontend developer based in Bishkek, Kyrgyzstan.
+Signals, computed values, and effects coordinated by a frame-aware scheduler. The React bindings can update DOM nodes directly without re-rendering the surrounding component.
 
-I'm passionate about building intuitive user interfaces,
-reactive state management solutions, and reusable TypeScript libraries.
+**Highlights:** priority-aware scheduling · React `sg.*` bindings · async queries · animation · responsive breakpoints · internationalization.
 
-- 🛠 Building modern web applications
-- 📦 Creating and publishing open-source npm packages
-- 🧠 Exploring frontend architecture and reactive programming
-- 🌍 Open to remote opportunities and international collaboration
-- 💬 Interested in asynchronous, project-based work
+[Documentation & examples](https://github.com/TheOnlyFastCoder2/quarkhz) · [Core on npm](https://www.npmjs.com/package/@quarkhz/core)
 
-<br clear="right"/>
+<sub>Published npm packages; the library's development source is private.</sub>
 
-## 🛠 Tech Stack
+</td>
+<td width="50%" valign="top">
 
-### Frontend
+### 🗺️ [Hikers](https://github.com/TheOnlyFastCoder2/Hikers)
+**A turn-based browser game with a custom map builder.**
 
-![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)
-![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Svelte](https://img.shields.io/badge/Svelte-FF3E00?style=for-the-badge&logo=svelte&logoColor=white)
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
+Design maps with interactive tiles, traps, weapons, and buffs; save maps, load them into rooms, and play turn-based sessions.
 
-### State Management & Data Fetching
+**Built with:** Svelte · TypeScript · Vite · Sass.
 
-![Redux](https://img.shields.io/badge/Redux-764ABC?style=for-the-badge&logo=redux&logoColor=white)
-![MobX](https://img.shields.io/badge/MobX-FF9955?style=for-the-badge&logo=mobx&logoColor=white)
-![Zustand](https://img.shields.io/badge/Zustand-443E38?style=for-the-badge)
-![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=for-the-badge&logo=reactquery&logoColor=white)
+[Play the demo](https://hikers-bay.vercel.app/) · [Explore the code](https://github.com/TheOnlyFastCoder2/Hikers)
 
-### UI Libraries
+<img src="https://raw.githubusercontent.com/TheOnlyFastCoder2/Hikers/main/assets/gif/Hikers_constructor.gif" alt="Hikers map editor demo" width="100%" />
 
-![Material UI](https://img.shields.io/badge/Material_UI-007FFF?style=for-the-badge&logo=mui&logoColor=white)
-![Chakra UI](https://img.shields.io/badge/Chakra_UI-319795?style=for-the-badge&logo=chakraui&logoColor=white)
-![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=for-the-badge&logo=shadcnui&logoColor=white)
+</td>
+</tr>
+</table>
 
-### Backend & Developer Tools
+## 🧩 Tech stack
 
-![ElysiaJS](https://img.shields.io/badge/ElysiaJS-8B5CF6?style=for-the-badge)
-![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=for-the-badge&logo=prisma&logoColor=white)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)
-![npm](https://img.shields.io/badge/npm-CB3837?style=for-the-badge&logo=npm&logoColor=white)
-![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)
+**Frontend & languages**
 
----
+![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Svelte](https://img.shields.io/badge/Svelte-FF3E00?style=flat-square&logo=svelte&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black) ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
 
-## 📦 Open Source Libraries
+**State management & UI**
 
-### QtPy Library
+![Redux](https://img.shields.io/badge/Redux-764ABC?style=flat-square&logo=redux&logoColor=white) ![MobX](https://img.shields.io/badge/MobX-FF9955?style=flat-square&logo=mobx&logoColor=white) ![Zustand](https://img.shields.io/badge/Zustand-443E38?style=flat-square) ![TanStack Query](https://img.shields.io/badge/TanStack_Query-FF4154?style=flat-square&logo=reactquery&logoColor=white) ![MUI](https://img.shields.io/badge/MUI-007FFF?style=flat-square&logo=mui&logoColor=white) ![Chakra UI](https://img.shields.io/badge/Chakra_UI-319795?style=flat-square&logo=chakraui&logoColor=white) ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-18181B?style=flat-square)
 
-A collection of reusable TypeScript libraries focused on
-reactive state management, React hooks, and frontend development.
+**Tooling & backend**
 
-[![Source Code](https://img.shields.io/badge/Source_Code-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/TheOnlyFastCoder2/QtPy-library)
+![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white) ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white) ![Bun](https://img.shields.io/badge/Bun-14151A?style=flat-square&logo=bun&logoColor=white) ![Elysia](https://img.shields.io/badge/ElysiaJS-7C3AED?style=flat-square) ![Prisma](https://img.shields.io/badge/Prisma-2D3748?style=flat-square&logo=prisma&logoColor=white)
 
-| Package | Description | Version |
-| :--- | :--- | :--- |
-| [@qtpy/state-management-observable](https://www.npmjs.com/package/@qtpy/state-management-observable) | Reactive state store with dynamic paths, middleware, and undo/redo. | ![npm](https://img.shields.io/npm/v/@qtpy/state-management-observable) |
-| [@qtpy/state-management-react](https://www.npmjs.com/package/@qtpy/state-management-react) | React state management powered by a reactive observable store. | ![npm](https://img.shields.io/npm/v/@qtpy/state-management-react) |
-| [@qtpy/react-stm-form](https://www.npmjs.com/package/@qtpy/react-stm-form) | Type-safe reactive forms with field management and validation. | ![npm](https://img.shields.io/npm/v/@qtpy/react-stm-form) |
-| [@qtpy/use-popup](https://www.npmjs.com/package/@qtpy/use-popup) | Customizable popup and modal management for React. | ![npm](https://img.shields.io/npm/v/@qtpy/use-popup) |
-| [@qtpy/route-guard](https://www.npmjs.com/package/@qtpy/route-guard) | Route-based conditional rendering for React applications. | ![npm](https://img.shields.io/npm/v/@qtpy/route-guard) |
-| [@qtpy/use-breakpoints](https://www.npmjs.com/package/@qtpy/use-breakpoints) | Responsive value management based on viewport dimensions. | ![npm](https://img.shields.io/npm/v/@qtpy/use-breakpoints) |
-| [@qtpy/use-event](https://www.npmjs.com/package/@qtpy/use-event) | React event management with automatic cleanup. | ![npm](https://img.shields.io/npm/v/@qtpy/use-event) |
-| [@qtpy/use-ref-map](https://www.npmjs.com/package/@qtpy/use-ref-map) | A React utility hook for managing references. | ![npm](https://img.shields.io/npm/v/@qtpy/use-ref-map) |
+## 📚 More libraries & projects
 
----
+I also built [QtPy Library](https://github.com/TheOnlyFastCoder2/QtPy-library), a set of TypeScript and React utilities for state management, forms, routing, responsive behavior, and hooks.
 
-## 🚀 Selected Projects
+| Library / application | Focus |
+| :--- | :--- |
+| [@qtpy/state-management-observable](https://www.npmjs.com/package/@qtpy/state-management-observable) | Reactive state with dynamic paths, middleware, and history |
+| [@qtpy/state-management-react](https://www.npmjs.com/package/@qtpy/state-management-react) | React integration for observable state |
+| [@qtpy/react-stm-form](https://www.npmjs.com/package/@qtpy/react-stm-form) | Reactive forms and validation |
+| [@qtpy/use-popup](https://www.npmjs.com/package/@qtpy/use-popup) | Popup management for React |
+| [@qtpy/route-guard](https://www.npmjs.com/package/@qtpy/route-guard) | Route-aware conditional rendering |
+| [@qtpy/use-breakpoints](https://www.npmjs.com/package/@qtpy/use-breakpoints) | Responsive hooks |
+| [@qtpy/use-event](https://www.npmjs.com/package/@qtpy/use-event) | Event listeners with cleanup |
+| [@qtpy/use-ref-map](https://www.npmjs.com/package/@qtpy/use-ref-map) | Reference management |
+| [Blog](https://github.com/TheOnlyFastCoder2/Blog) · [TaskPlanner](https://github.com/TheOnlyFastCoder2/TaskPlanner) | Web apps |
+| [DynamicKeyBoarding](https://github.com/TheOnlyFastCoder2/DynamicKeyBoarding) · [TrainerBrain](https://github.com/TheOnlyFastCoder2/TrainerBrain) · [Snake](https://github.com/TheOnlyFastCoder2/Snake) | Browser games |
 
-| Project | Category | Repository |
-| :--- | :--- | :--- |
-| Blog | Web Application | [Source Code](https://github.com/TheOnlyFastCoder2/Blog) |
-| TaskPlanner | Productivity Application | [Source Code](https://github.com/TheOnlyFastCoder2/TaskPlanner) |
-| Hikers | Game | [Source Code](https://github.com/TheOnlyFastCoder2/Hikers) |
-| DynamicKeyBoarding | Game | [Source Code](https://github.com/TheOnlyFastCoder2/DynamicKeyBoarding) |
-| TrainerBrain | Game | [Source Code](https://github.com/TheOnlyFastCoder2/TrainerBrain) |
-| Snake | Game | [Source Code](https://github.com/TheOnlyFastCoder2/Snake) |
+## 🤝 Let's build something
 
----
+I'm interested in **remote frontend opportunities**, especially React and TypeScript projects where developer experience, interface quality, and thoughtful architecture matter.
 
-## 📊 GitHub Activity
+**Based in:** Bishkek, Kyrgyzstan (UTC+6) · **Work style:** Remote, flexible overlap with international teams.
 
 <div align="center">
 
-  <img src="https://github-readme-stats.vercel.app/api?username=TheOnlyFastCoder2&show_icons=true&theme=tokyonight&hide_border=true" width="49%" />
+[![Reach out on Telegram](https://img.shields.io/badge/Let's_talk_on_Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/QtyPyDevox)
 
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=TheOnlyFastCoder2&layout=compact&theme=tokyonight&hide_border=true" width="40%" />
-
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=TheOnlyFastCoder2&theme=tokyo-night&hide_border=true" width="95%" />
-
-</div>
-
----
-
-## 🤝 Let's Connect
-
-I'm open to remote frontend opportunities, freelance projects,
-and open-source collaboration.
-
-- **Location:** Bishkek, Kyrgyzstan (UTC+6)
-- **Availability:** Remote / Flexible hours
-- **Focus:** React, TypeScript, Frontend Architecture
-
-<div align="center">
-
-  [![Contact me](https://img.shields.io/badge/Contact_me_on_Telegram-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/QtyPyDevox)
-
-  *Build. Learn. Improve. Repeat.*
-
-  ![Profile Views](https://komarev.com/ghpvc/?username=TheOnlyFastCoder2&color=blueviolet&style=flat-square)
+<sub>Build thoughtfully. Keep learning. Ship useful things.</sub>
 
 </div>
