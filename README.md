@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/TheOnlyFastCoder2/TheOnlyFastCoder2/main/assets/gif/banner.gif" alt="Alexander — profile banner" width="100%" />
+<img src="https://raw.githubusercontent.com/TheOnlyFastCoder2/TheOnlyFastCoder2/main/assets/gif/banner.gif" alt="Alexander — profile banner" width="70%" />
 
 # Hi, I'm Alexander 👋
 
