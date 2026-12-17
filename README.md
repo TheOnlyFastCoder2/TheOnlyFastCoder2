@@ -9,7 +9,7 @@ My main project is **QuarkHz**, a TypeScript ecosystem for fine-grained reactivi
 
 📍 Bishkek, Kyrgyzstan (UTC+6) · Open to remote frontend roles
 
-[**QuarkHz Documentation**](https://quark-docs.vercel.app/) · [Telegram](https://t.me/QtyPyDevox) · [GitHub](https://github.com/TheOnlyFastCoder2)
+[**QuarkHz Documentation**](https://quark-docs.vercel.app/) · [Telegram](https://t.me/qtpy53) · [GitHub](https://github.com/TheOnlyFastCoder2)
 
 </div>
 
