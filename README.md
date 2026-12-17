@@ -1,12 +1,12 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/TheOnlyFastCoder2/TheOnlyFastCoder2/main/assets/gif/banner.gif" alt="Alexander — profile banner" width="70%" />
+<img src='https://i.pinimg.com/originals/af/07/83/af078313d59ae6b98d663e219256a16a.gif'/>
 
 # Hi, I'm Alexander 👋
 
 **Frontend Developer · Creator & Representative of QuarkHz**
 
-I build reactive web experiences, developer tools and interactive graphics.
+I build reactive web experiences, developer tools and interactive graphics.   
 My main project is **QuarkHz**, a TypeScript ecosystem for fine-grained reactivity.
 
 📍 Bishkek, Kyrgyzstan (UTC+6) · Open to remote frontend roles
