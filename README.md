@@ -262,7 +262,7 @@ A personal browser game based on the classic Snake mechanics.
 I'm open to **remote Frontend Developer opportunities** and conversations about React, TypeScript, reactive systems and frontend architecture.
 
 - **Location:** Bishkek, Kyrgyzstan (UTC+6)
-- **Contact:** [@QtyPyDevox on Telegram](https://t.me/qtpy53)
+- **Contact:** [@qtpy53 on Telegram](https://t.me/qtpy53)
 - **QuarkHz:** [Documentation](https://quark-docs.vercel.app/) · [GitHub](https://github.com/TheOnlyFastCoder2/quarkhz)
 
 <div align="center">
