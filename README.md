@@ -136,7 +136,8 @@ const count = signal(0);
 export function Counter() {
   return (
     <>
-      <sg.span text={() => `Count: ${count.v}`} />
+      <sg.span text={() => `Count: ${count.v}`} />  // or
+      <span>Count: ${count.c}</span>
       <button onClick={() => count.v++}>Increment</button>
     </>
   );
