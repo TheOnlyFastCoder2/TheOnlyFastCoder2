@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="https://raw.githubusercontent.com/TheOnlyFastCoder2/TheOnlyFastCoder2/main/assets/gif/banner.gif" alt="Alexander — profile banner" width="100%" />
+
 # Hi, I'm Alexander 👋
 
 **Frontend Developer · Creator & Representative of QuarkHz**
@@ -25,9 +27,13 @@ My main project is **QuarkHz**, a TypeScript ecosystem for fine-grained reactivi
 
 </div>
 
+<img align="right" src="https://raw.githubusercontent.com/TheOnlyFastCoder2/TheOnlyFastCoder2/main/assets/gif/github.gif" alt="Animated developer illustration" width="160" />
+
 QuarkHz is a TypeScript ecosystem that I develop and represent. It brings together fine-grained reactive state, frame-aware scheduling, React bindings, animation, asynchronous data, responsive behavior and internationalization. Its development also extends into graphics engines and server-rendered experiences.
 
 The central idea is to track **which computations actually depend on a value** and coordinate their work with the browser's rendering cycle. Instead of treating every change as a reason to re-render an entire component, QuarkHz lets reactive bindings update the relevant parts of the interface.
+
+<br clear="right" />
 
 ## 📦 QuarkHz packages
 
@@ -41,6 +47,7 @@ Install the core and add the modules you need.
 | [`@quarkhz/react-motion`](https://www.npmjs.com/package/@quarkhz/react-motion) | Springs, tweens, variants and animated UI components | `npm i @quarkhz/react-motion` |
 | [`@quarkhz/bp`](https://www.npmjs.com/package/@quarkhz/bp) | Signal-based responsive breakpoints | `npm i @quarkhz/bp` |
 | [`@quarkhz/i18n`](https://www.npmjs.com/package/@quarkhz/i18n) | Reactive translation bindings | `npm i @quarkhz/i18n` |
+| [`@quarkhz/astro`](https://www.npmjs.com/package/@quarkhz/astro) | Request-scoped reactive stores, island hydration and server-side prefetch | `npm i @quarkhz/astro` |
 
 ### Get started
 
@@ -52,11 +59,12 @@ npm i @quarkhz/query
 npm i @quarkhz/react-motion
 npm i @quarkhz/bp
 npm i @quarkhz/i18n
+npm i @quarkhz/astro
 ```
 
-The optional packages share the core as a peer dependency. Install only the modules your project needs. For React Motion, install the React bindings as well.
+The optional packages share the core as a peer dependency. Install only the modules your project needs. For React Motion, install the React bindings as well. For the Astro integration with React islands, use `npm i @quarkhz/astro @quarkhz/core @quarkhz/react @astrojs/react`.
 
-The Astro integration and Canvas engine are described below separately; the Canvas engine is still private.
+The Canvas engine is described below separately because it remains private.
 
 ### How the ecosystem fits together
 
@@ -184,7 +192,7 @@ The Canvas package is currently private and is not advertised as a public npm re
 </td>
 <td width="50%" valign="top">
 
-**Astro integration**
+**[Astro integration](https://www.npmjs.com/package/@quarkhz/astro)**
 
 An integration designed to bring reactive state to server-rendered and island-based applications:
 
@@ -266,6 +274,8 @@ I'm open to **remote Frontend Developer opportunities** and conversations about 
 - **QuarkHz:** [Documentation](https://quark-docs.vercel.app/) · [GitHub](https://github.com/TheOnlyFastCoder2/quarkhz)
 
 <div align="center">
+
+<img src="https://i.pinimg.com/originals/af/07/83/af078313d59ae6b98d663e219256a16a.gif" alt="" width="360" />
 
 **Build thoughtfully. Measure carefully. Keep improving.**
 
